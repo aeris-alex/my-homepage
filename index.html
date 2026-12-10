@@ -41,11 +41,11 @@
     -webkit-font-smoothing: antialiased;
     display: grid;
     place-items: center;
-    padding: 48px 24px;
+    padding: 32px 24px;
   }
 
   body { grid-template-columns: minmax(0, 1fr); }
-  .page { width: 100%; max-width: 920px; justify-self: center; }
+  .page { width: 100%; max-width: 1080px; justify-self: center; }
 
   /* Wall: clock + search */
   .wall {
@@ -100,7 +100,7 @@
       inset 0 1px 0 rgba(255,255,255,.06),
       0 1px 2px rgba(15,21,28,.25),
       0 24px 48px -24px rgba(15,21,28,.45);
-    padding: 36px 40px 32px;
+    padding: 28px 40px 24px;
     color: var(--ink);
   }
   .board-head {
@@ -123,7 +123,7 @@
     grid-template-columns: 1fr 1fr;
     column-gap: 48px;
   }
-  .group { padding-top: 24px; }
+  .group { padding-top: 20px; }
   .group h2 {
     font-size: 13px;
     font-weight: 500;
@@ -135,10 +135,10 @@
 
   .row {
     display: grid;
-    grid-template-columns: 30px 1fr auto;
-    align-items: baseline;
-    gap: 12px;
-    padding: 11px 12px;
+    grid-template-columns: 30px 36px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 12px;
     margin: 0 -12px;
     border-radius: 4px;
     color: inherit;
@@ -152,6 +152,13 @@
   .group li:first-child .row::before,
   .row:hover::before, .row:focus-visible::before, .row.match::before,
   li:has(> .row:hover, > .row:focus-visible, > .row.match) + li .row::before { border-color: transparent; }
+  .row .icon {
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    background: #F4F6F8;
+    border-radius: 8px;
+  }
+  .row .icon img { width: 24px; height: 24px; object-fit: contain; }
   .row .key {
     font-size: 13px;
     font-weight: 600;
@@ -159,10 +166,10 @@
     text-align: center;
     border: 1px solid var(--rule);
     border-radius: 3px;
-    line-height: 22px;
-    width: 24px;
+    line-height: 24px;
+    width: 26px;
   }
-  .row .name { font-size: 17px; font-weight: 500; letter-spacing: -0.005em; }
+  .row .name { font-size: 19px; font-weight: 500; letter-spacing: -0.005em; }
   .row .host {
     font-size: 13px;
     color: var(--muted);
@@ -179,21 +186,14 @@
   .row.dim { opacity: .28; }
 
   .board-foot {
-    margin-top: 28px;
-    padding-top: 18px;
+    margin-top: 20px;
+    padding-top: 16px;
     border-top: 1px solid var(--rule);
     font-size: 13px;
     color: var(--muted);
     min-height: 1.4em;
   }
   .board-foot b { color: var(--ink); font-weight: 500; }
-
-  /* One moment: the board lights up row by row, like a lobby directory switching on */
-  @media (prefers-reduced-motion: no-preference) {
-    .row { animation: light .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 28ms + 120ms); }
-    @keyframes light { from { opacity: 0; } to { opacity: 1; } }
-    .row.dim { animation: none; }
-  }
 
   @media (max-width: 760px) {
     body { place-items: start center; padding: 32px 16px; }
@@ -232,31 +232,30 @@
 <script>
   const GROUPS = [
     { name: "JDS", items: [
-      { key: "J", name: "JDS.OS",     url: "https://jds.fyi" },
-      { key: "D", name: "JDS Docs",   url: "https://docs.jds.fyi" },
-      { key: "U", name: "Just.ds",    url: "https://justds.app" },
-      { key: "S", name: "Sheriff",    url: "https://sheriff.aerissolutions.com" },
+      { key: "J", name: "JDS.OS", icon: "jds.svg",     url: "https://jds.fyi" },
+      { key: "D", name: "JDS Docs", icon: "jds-docs.png",   url: "https://docs.jds.fyi" },
+      { key: "U", name: "Just.ds", icon: "justds.svg",    url: "https://justds.app" },
+      { key: "S", name: "Sheriff", icon: "sheriff.png",    url: "https://sheriff.aerissolutions.com" },
     ]},
     { name: "Client platforms", items: [
-      { key: "C", name: "Concierge",  url: "https://login.aerisconcierge.com" },
-      { key: "K", name: "Kiosk Lite", url: "https://kiosk-lite.aerissolutions.com" },
-      { key: "B", name: "DDB",        url: "https://au.digitaldirectoryboards.com" },
+      { key: "C", name: "Concierge", icon: "concierge.png",  url: "https://login.aerisconcierge.com" },
+      { key: "K", name: "Kiosk Lite", icon: "kiosk.ico", url: "https://kiosk-lite.aerissolutions.com" },
+      { key: "B", name: "DDB", icon: "ddb.ico",        url: "https://au.digitaldirectoryboards.com" },
     ]},
     { name: "Google Workspace", items: [
-      { key: "M", name: "Gmail",      url: "https://mail.google.com" },
-      { key: "W", name: "Docs",       url: "https://docs.google.com/document/" },
-      { key: "X", name: "Sheets",     url: "https://docs.google.com/spreadsheets/" },
-      { key: "V", name: "Drive",      url: "https://drive.google.com" },
+      { key: "M", name: "Gmail", icon: "gmail.png",      url: "https://mail.google.com" },
+      { key: "W", name: "Docs", icon: "docs.png",       url: "https://docs.google.com/document/" },
+      { key: "X", name: "Sheets", icon: "sheets.png",     url: "https://docs.google.com/spreadsheets/" },
+      { key: "V", name: "Drive", icon: "drive.png",      url: "https://drive.google.com" },
     ]},
     { name: "Operations", items: [
-      { key: "I", name: "Dear",       url: "https://inventory.dearsystems.com", host: "Cin7 Core" },
-      { key: "H", name: "GitHub",     url: "https://github.com" },
+      { key: "I", name: "Dear", icon: "dear.png",       url: "https://inventory.dearsystems.com", host: "Cin7 Core" },
+      { key: "H", name: "GitHub", icon: "github.svg",     url: "https://github.com" },
     ]},
   ];
 
   const groupsEl = document.getElementById("groups");
   const rows = [];
-  let i = 0;
   for (const g of GROUPS) {
     const sec = document.createElement("div");
     sec.className = "group";
@@ -265,8 +264,9 @@
     for (const it of g.items) {
       const host = it.host || new URL(it.url).hostname;
       const li = document.createElement("li");
-      li.innerHTML = `<a class="row" href="${it.url}" style="--i:${i++}">
+      li.innerHTML = `<a class="row" href="${it.url}">
         <span class="key" aria-hidden="true">${it.key}</span>
+        <span class="icon" aria-hidden="true"><img src="icons/${it.icon}" alt="" width="24" height="24"></span>
         <span class="name">${it.name}</span>
         <span class="host">${host}</span></a>`;
       const a = li.firstElementChild;

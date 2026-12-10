@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <style>
+    .m { fill: #0b0c0f; }
+    .o { fill: none; stroke: #0b0c0f; stroke-width: 16; }
+    @media (prefers-color-scheme: dark) {
+      .m { fill: #ffffff; }
+      .o { stroke: #ffffff; }
+    }
+  </style>
+  <rect class="m" x="84" y="84" width="100" height="100" rx="24"/>
+  <rect class="o" x="214" y="92" width="84" height="84" rx="18"/>
+  <rect class="o" x="336" y="92" width="84" height="84" rx="18"/>
+  <rect class="o" x="92" y="214" width="84" height="84" rx="18"/>
+  <rect class="m" x="206" y="206" width="100" height="100" rx="24"/>
+  <rect class="o" x="336" y="214" width="84" height="84" rx="18"/>
+  <circle class="o" cx="134" cy="378" r="42"/>
+  <rect class="o" x="214" y="336" width="84" height="84" rx="18"/>
+  <rect class="m" x="328" y="328" width="100" height="100" rx="24"/>
+</svg>
