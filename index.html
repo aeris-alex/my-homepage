@@ -138,7 +138,7 @@
     grid-template-columns: 30px 36px 1fr auto;
     align-items: center;
     gap: 14px;
-    padding: 8px 12px;
+    padding: 12px 12px;
     margin: 0 -12px;
     border-radius: 4px;
     color: inherit;
@@ -193,6 +193,7 @@
     color: var(--muted);
     min-height: 1.4em;
   }
+  .board-foot:empty { display: none; }
   .board-foot b { color: var(--ink); font-weight: 500; }
 
   @media (max-width: 760px) {
@@ -222,10 +223,10 @@
   <section class="board" aria-labelledby="board-title">
     <div class="board-head">
       <h1 id="board-title">Just Digital Signage</h1>
-      <p>Press a letter to open</p>
+      <p>Press a letter to open, Shift + letter for a new tab</p>
     </div>
     <div class="groups" id="groups"></div>
-    <div class="board-foot" id="foot">Hold Shift to open in a new tab.</div>
+    <div class="board-foot" id="foot"></div>
   </section>
 </main>
 
