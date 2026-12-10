@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New tab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wall: #E3E6EA;
+    --wall-ink: #1B2430;
+    --wall-muted: #6B7685;
+    --board: #18212C;
+    --board-raised: #212C39;
+    --rule: #2B3644;
+    --ink: #F1F3F5;
+    --muted: #8793A3;
+    --brass: #C8A66B;
+    --brass-dim: #A68E63;
+
+    --font: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --radius: 6px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --wall: #0F151C;
+      --wall-ink: #E6E9ED;
+      --wall-muted: #7C8796;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--wall);
+    color: var(--wall-ink);
+    font-family: var(--font);
+    font-feature-settings: "tnum" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    display: grid;
+    place-items: center;
+    padding: 48px 24px;
+  }
+
+  body { grid-template-columns: minmax(0, 1fr); }
+  .page { width: 100%; max-width: 920px; justify-self: center; }
+
+  /* Wall: clock + search */
+  .wall {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .time {
+    font-size: 56px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .date {
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--wall-muted);
+  }
+
+  .search { position: relative; width: 280px; }
+  .search input {
+    width: 100%;
+    font: inherit;
+    font-size: 15px;
+    color: var(--wall-ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--wall-muted) 50%, transparent);
+    padding: 8px 28px 8px 0;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .search input::placeholder { color: var(--wall-muted); }
+  .search input:focus { border-bottom-color: var(--wall-ink); }
+  .search kbd {
+    position: absolute; right: 0; bottom: 8px;
+    font: 500 12px var(--font);
+    color: var(--wall-muted);
+    border: 1px solid color-mix(in srgb, var(--wall-muted) 50%, transparent);
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+  .search input:focus + kbd { visibility: hidden; }
+
+  /* The directory board */
+  .board {
+    background: var(--board);
+    border-radius: var(--radius);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.06),
+      0 1px 2px rgba(15,21,28,.25),
+      0 24px 48px -24px rgba(15,21,28,.45);
+    padding: 36px 40px 32px;
+    color: var(--ink);
+  }
+  .board-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 8px;
+  }
+  .board-head h1 {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .01em;
+  }
+  .board-head p { font-size: 13px; color: var(--muted); }
+
+  .groups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+  }
+  .group { padding-top: 24px; }
+  .group h2 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--brass);
+    letter-spacing: .02em;
+    margin-bottom: 6px;
+  }
+  .group ul { list-style: none; padding: 0; }
+
+  .row {
+    display: grid;
+    grid-template-columns: 30px 1fr auto;
+    align-items: baseline;
+    gap: 12px;
+    padding: 11px 12px;
+    margin: 0 -12px;
+    border-radius: 4px;
+    color: inherit;
+    text-decoration: none;
+    position: relative;
+  }
+  .row::before {
+    content: ""; position: absolute; left: 12px; right: 12px; top: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .group li:first-child .row::before,
+  .row:hover::before, .row:focus-visible::before, .row.match::before,
+  li:has(> .row:hover, > .row:focus-visible, > .row.match) + li .row::before { border-color: transparent; }
+  .row .key {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brass-dim);
+    text-align: center;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    line-height: 22px;
+    width: 24px;
+  }
+  .row .name { font-size: 17px; font-weight: 500; letter-spacing: -0.005em; }
+  .row .host {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 30ch;
+  }
+  .row:hover, .row:focus-visible, .row.match { background: var(--board-raised); }
+  .row:hover .key, .row:focus-visible .key, .row.match .key {
+    color: var(--board); background: var(--brass); border-color: var(--brass);
+  }
+  .row:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .row.dim { opacity: .28; }
+
+  .board-foot {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    min-height: 1.4em;
+  }
+  .board-foot b { color: var(--ink); font-weight: 500; }
+
+  /* One moment: the board lights up row by row, like a lobby directory switching on */
+  @media (prefers-reduced-motion: no-preference) {
+    .row { animation: light .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 28ms + 120ms); }
+    @keyframes light { from { opacity: 0; } to { opacity: 1; } }
+    .row.dim { animation: none; }
+  }
+
+  @media (max-width: 760px) {
+    body { place-items: start center; padding: 32px 16px; }
+    .wall { flex-direction: column; align-items: stretch; }
+    .search { width: 100%; }
+    .time { font-size: 44px; }
+    .board { padding: 24px 20px; }
+    .groups { grid-template-columns: 1fr; }
+    .row .host, .board-head p, .board-foot { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="wall">
+    <div>
+      <div class="time" id="time">--:--</div>
+      <div class="date" id="date"></div>
+    </div>
+    <label class="search">
+      <input id="q" type="text" placeholder="Find a page or search Google" autocomplete="off" spellcheck="false" aria-label="Find a page or search Google">
+      <kbd>/</kbd>
+    </label>
+  </header>
+
+  <section class="board" aria-labelledby="board-title">
+    <div class="board-head">
+      <h1 id="board-title">Just Digital Signage</h1>
+      <p>Press a letter to open</p>
+    </div>
+    <div class="groups" id="groups"></div>
+    <div class="board-foot" id="foot">Hold Shift to open in a new tab.</div>
+  </section>
+</main>
+
+<script>
+  const GROUPS = [
+    { name: "JDS", items: [
+      { key: "J", name: "JDS.OS",     url: "https://jds.fyi" },
+      { key: "D", name: "JDS Docs",   url: "https://docs.jds.fyi" },
+      { key: "U", name: "Just.ds",    url: "https://justds.app" },
+      { key: "S", name: "Sheriff",    url: "https://sheriff.aerissolutions.com" },
+    ]},
+    { name: "Client platforms", items: [
+      { key: "C", name: "Concierge",  url: "https://login.aerisconcierge.com" },
+      { key: "K", name: "Kiosk Lite", url: "https://kiosk-lite.aerissolutions.com" },
+      { key: "B", name: "DDB",        url: "https://au.digitaldirectoryboards.com" },
+    ]},
+    { name: "Google Workspace", items: [
+      { key: "M", name: "Gmail",      url: "https://mail.google.com" },
+      { key: "W", name: "Docs",       url: "https://docs.google.com/document/" },
+      { key: "X", name: "Sheets",     url: "https://docs.google.com/spreadsheets/" },
+      { key: "V", name: "Drive",      url: "https://drive.google.com" },
+    ]},
+    { name: "Operations", items: [
+      { key: "I", name: "Dear",       url: "https://inventory.dearsystems.com", host: "Cin7 Core" },
+      { key: "H", name: "GitHub",     url: "https://github.com" },
+    ]},
+  ];
+
+  const groupsEl = document.getElementById("groups");
+  const rows = [];
+  let i = 0;
+  for (const g of GROUPS) {
+    const sec = document.createElement("div");
+    sec.className = "group";
+    sec.innerHTML = `<h2>${g.name}</h2><ul></ul>`;
+    const ul = sec.querySelector("ul");
+    for (const it of g.items) {
+      const host = it.host || new URL(it.url).hostname;
+      const li = document.createElement("li");
+      li.innerHTML = `<a class="row" href="${it.url}" style="--i:${i++}">
+        <span class="key" aria-hidden="true">${it.key}</span>
+        <span class="name">${it.name}</span>
+        <span class="host">${host}</span></a>`;
+      const a = li.firstElementChild;
+      a.setAttribute("aria-keyshortcuts", it.key);
+      ul.appendChild(li);
+      rows.push({ ...it, host, el: a, hay: `${it.name} ${host} ${g.name}`.toLowerCase() });
+    }
+    groupsEl.appendChild(sec);
+  }
+  const byKey = Object.fromEntries(rows.map(r => [r.key.toLowerCase(), r]));
+
+  // Clock
+  const timeEl = document.getElementById("time"), dateEl = document.getElementById("date");
+  const tFmt = new Intl.DateTimeFormat("en-AU", { hour: "numeric", minute: "2-digit" });
+  const dFmt = new Intl.DateTimeFormat("en-AU", { weekday: "long", day: "numeric", month: "long" });
+  function tick() {
+    const now = new Date();
+    timeEl.textContent = tFmt.format(now).replace(/\s?(am|pm)/i, (m) => " " + m.trim().toLowerCase());
+    dateEl.textContent = dFmt.format(now).replace(",", "");
+  }
+  tick(); setInterval(tick, 1000 * 15);
+
+  // Open
+  const open = (url, newTab) => newTab ? window.open(url, "_blank", "noopener") : (location.href = url);
+
+  // Search
+  const q = document.getElementById("q"), foot = document.getElementById("foot");
+  const defaultFoot = foot.innerHTML;
+  let matches = [];
+  function filter() {
+    const v = q.value.trim().toLowerCase();
+    matches = v ? rows.filter(r => r.hay.includes(v)) : [];
+    for (const r of rows) {
+      r.el.classList.toggle("dim", !!v && !matches.includes(r));
+      r.el.classList.toggle("match", matches[0] === r);
+    }
+    if (!v) foot.innerHTML = defaultFoot;
+    else if (matches.length) foot.innerHTML = `Enter opens <b>${matches[0].name}</b>.`;
+    else foot.innerHTML = `Enter searches Google for <b></b>.`, foot.querySelector("b").textContent = q.value.trim();
+  }
+  q.addEventListener("input", filter);
+  q.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const v = q.value.trim();
+      if (!v) return;
+      if (matches[0]) open(matches[0].url, e.shiftKey || e.metaKey || e.ctrlKey);
+      else open("https://www.google.com/search?q=" + encodeURIComponent(v), e.shiftKey || e.metaKey || e.ctrlKey);
+    } else if (e.key === "Escape") {
+      q.value = ""; filter(); q.blur();
+    }
+  });
+
+  // Single-key shortcuts
+  document.addEventListener("keydown", (e) => {
+    if (e.target === q || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "/") { e.preventDefault(); q.focus(); return; }
+    const r = byKey[e.key.toLowerCase()];
+    if (r) { e.preventDefault(); r.el.classList.add("match"); open(r.url, e.shiftKey); }
+  });
+</script>
+</body>
+</html>
