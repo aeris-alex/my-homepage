@@ -45,7 +45,7 @@
   }
 
   body { grid-template-columns: minmax(0, 1fr); }
-  .page { width: 100%; max-width: 1080px; justify-self: center; }
+  .page { width: 100%; max-width: 1200px; justify-self: center; }
 
   /* Wall: clock + search */
   .wall {
@@ -56,14 +56,14 @@
     margin-bottom: 28px;
   }
   .time {
-    font-size: 56px;
+    font-size: 64px;
     font-weight: 300;
     letter-spacing: -0.03em;
     line-height: 1;
   }
   .date {
     margin-top: 10px;
-    font-size: 15px;
+    font-size: 17px;
     color: var(--wall-muted);
   }
 
@@ -71,7 +71,7 @@
   .search input {
     width: 100%;
     font: inherit;
-    font-size: 15px;
+    font-size: 16px;
     color: var(--wall-ink);
     background: transparent;
     border: 0;
@@ -112,11 +112,10 @@
     margin-bottom: 8px;
   }
   .board-head h1 {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 500;
     letter-spacing: .01em;
   }
-  .board-head p { font-size: 13px; color: var(--muted); }
 
   .groups {
     display: grid;
@@ -125,7 +124,7 @@
   }
   .group { padding-top: 20px; }
   .group h2 {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 500;
     color: var(--brass);
     letter-spacing: .02em;
@@ -135,9 +134,9 @@
 
   .row {
     display: grid;
-    grid-template-columns: 30px 36px 1fr auto;
+    grid-template-columns: 44px 1fr auto;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     padding: 12px 12px;
     margin: 0 -12px;
     border-radius: 4px;
@@ -153,25 +152,15 @@
   .row:hover::before, .row:focus-visible::before, .row.match::before,
   li:has(> .row:hover, > .row:focus-visible, > .row.match) + li .row::before { border-color: transparent; }
   .row .icon {
-    width: 36px; height: 36px;
+    width: 44px; height: 44px;
     display: grid; place-items: center;
     background: #F4F6F8;
-    border-radius: 8px;
+    border-radius: 10px;
   }
-  .row .icon img { width: 24px; height: 24px; object-fit: contain; }
-  .row .key {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--brass-dim);
-    text-align: center;
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    line-height: 24px;
-    width: 26px;
-  }
-  .row .name { font-size: 19px; font-weight: 500; letter-spacing: -0.005em; }
+  .row .icon img { width: 30px; height: 30px; object-fit: contain; }
+  .row .name { font-size: 22px; font-weight: 500; letter-spacing: -0.005em; }
   .row .host {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--muted);
     white-space: nowrap;
     overflow: hidden;
@@ -179,17 +168,56 @@
     max-width: 30ch;
   }
   .row:hover, .row:focus-visible, .row.match { background: var(--board-raised); }
-  .row:hover .key, .row:focus-visible .key, .row.match .key {
-    color: var(--board); background: var(--brass); border-color: var(--brass);
-  }
   .row:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
   .row.dim { opacity: .28; }
+
+  /* Rows with sub-links (GitHub repos, Just.ds environments) open on hover or focus */
+  .subs {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin: 0 -12px;
+    background: var(--board-raised);
+    border-radius: 0 0 4px 4px;
+    transition: grid-template-rows .18s ease;
+  }
+  .subs > div { overflow: hidden; }
+  .subs ul {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 2), 1fr);
+    gap: 2px 8px;
+    padding: 0 12px 12px 72px;
+  }
+  li.has-subs:hover .subs, li.has-subs:focus-within .subs, li.has-subs.open .subs { grid-template-rows: 1fr; transition-delay: .2s; }
+  li.has-subs:hover > .row, li.has-subs:focus-within > .row, li.has-subs.open > .row {
+    transition: background 0s .2s;
+    background: var(--board-raised);
+    border-radius: 4px 4px 0 0;
+  }
+  .sub {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 8px; margin-left: -8px;
+    border-radius: 4px;
+    color: inherit; text-decoration: none;
+  }
+  .sub .icon {
+    width: 24px; height: 24px; flex: none;
+    display: grid; place-items: center;
+    background: #F4F6F8; border-radius: 6px;
+  }
+  .sub .icon img { width: 16px; height: 16px; object-fit: contain; }
+  .sub .name { font-size: 15px; font-weight: 500; }
+  .sub .slug { font-size: 13px; color: var(--muted); }
+  .sub:hover, .sub:focus-visible, .sub.match { background: #2B3846; }
+  .sub:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+  .sub.dim { opacity: .28; }
+  @media (prefers-reduced-motion: reduce) { .subs { transition-duration: 0s; } }
+  li.has-subs:focus-within > .row, li.has-subs:focus-within .subs, li.has-subs.open > .row, li.has-subs.open .subs { transition-delay: 0s; }
 
   .board-foot {
     margin-top: 20px;
     padding-top: 16px;
     border-top: 1px solid var(--rule);
-    font-size: 13px;
+    font-size: 14px;
     color: var(--muted);
     min-height: 1.4em;
   }
@@ -203,7 +231,7 @@
     .time { font-size: 44px; }
     .board { padding: 24px 20px; }
     .groups { grid-template-columns: 1fr; }
-    .row .host, .board-head p, .board-foot { display: none; }
+    .row .host, .board-foot { display: none; }
   }
 </style>
 </head>
@@ -223,7 +251,6 @@
   <section class="board" aria-labelledby="board-title">
     <div class="board-head">
       <h1 id="board-title">Just Digital Signage</h1>
-      <p>Press a letter to open, Shift + letter for a new tab</p>
     </div>
     <div class="groups" id="groups"></div>
     <div class="board-foot" id="foot"></div>
@@ -235,7 +262,11 @@
     { name: "JDS", items: [
       { key: "J", name: "JDS.OS", icon: "jds.svg",     url: "https://jds.fyi" },
       { key: "D", name: "JDS Docs", icon: "jds-docs.png",   url: "https://docs.jds.fyi" },
-      { key: "U", name: "Just.ds", icon: "justds.svg",    url: "https://justds.app" },
+      { key: "U", name: "Just.ds", icon: "justds.svg",    url: "https://justds.app", subs: { label: "environments", cols: 3, items: [
+        { name: "Production", url: "https://justds.app",         search: "Just.ds production" },
+        { name: "Staging",    url: "https://staging.justds.app", search: "Just.ds staging" },
+        { name: "Dev",        url: "https://dev.justds.app",     search: "Just.ds dev" },
+      ]}},
       { key: "S", name: "Sheriff", icon: "sheriff.png",    url: "https://sheriff.aerissolutions.com" },
     ]},
     { name: "Client platforms", items: [
@@ -251,12 +282,17 @@
     ]},
     { name: "Operations", items: [
       { key: "I", name: "Dear", icon: "dear.png",       url: "https://inventory.dearsystems.com", host: "Cin7 Core" },
-      { key: "H", name: "GitHub", icon: "github.svg",     url: "https://github.com" },
+      { key: "H", name: "GitHub", icon: "github.svg",     url: "https://github.com", subs: { label: "repositories", cols: 2, items: [
+        { name: "Just.ds",   icon: "justds.svg",    url: "https://github.com/AerisSolutions/ember" },
+        { name: "JDS.OS",    icon: "jds.svg",       url: "https://github.com/AerisSolutions/jds-os" },
+        { name: "Concierge", icon: "concierge.png", url: "https://github.com/AerisSolutions/conciergecloud" },
+        { name: "DDB",       icon: "ddb.ico",       url: "https://github.com/AerisSolutions/ddb-v2" },
+      ].map(r => ({ ...r, search: `${r.name} repo` }))}},
     ]},
   ];
 
   const groupsEl = document.getElementById("groups");
-  const rows = [];
+  const rows = [], subRows = [];
   for (const g of GROUPS) {
     const sec = document.createElement("div");
     sec.className = "group";
@@ -266,18 +302,38 @@
       const host = it.host || new URL(it.url).hostname;
       const li = document.createElement("li");
       li.innerHTML = `<a class="row" href="${it.url}">
-        <span class="key" aria-hidden="true">${it.key}</span>
-        <span class="icon" aria-hidden="true"><img src="icons/${it.icon}" alt="" width="24" height="24"></span>
+        <span class="icon" aria-hidden="true"><img src="icons/${it.icon}" alt="" width="30" height="30"></span>
         <span class="name">${it.name}</span>
         <span class="host">${host}</span></a>`;
       const a = li.firstElementChild;
       a.setAttribute("aria-keyshortcuts", it.key);
       ul.appendChild(li);
       rows.push({ ...it, host, el: a, hay: `${it.name} ${host} ${g.name}`.toLowerCase() });
+      if (it.subs) {
+        li.className = "has-subs";
+        const panel = document.createElement("div");
+        panel.className = "subs";
+        panel.style.setProperty("--cols", it.subs.cols);
+        panel.innerHTML = `<div><ul aria-label="${it.name} ${it.subs.label}"></ul></div>`;
+        const rl = panel.querySelector("ul");
+        for (const r of it.subs.items) {
+          const u = new URL(r.url);
+          const detail = u.hostname === "github.com" ? u.pathname.split("/").pop() : u.hostname;
+          const rli = document.createElement("li");
+          rli.innerHTML = `<a class="sub" href="${r.url}">
+            ${r.icon ? `<span class="icon" aria-hidden="true"><img src="icons/${r.icon}" alt="" width="16" height="16"></span>` : ""}
+            <span class="name">${r.name}</span><span class="slug">${detail}</span></a>`;
+          rl.appendChild(rli);
+          subRows.push({ name: r.search, url: r.url, el: rli.firstElementChild, li,
+            hay: `${r.search} ${detail}`.toLowerCase() });
+        }
+        li.appendChild(panel);
+      }
     }
     groupsEl.appendChild(sec);
   }
   const byKey = Object.fromEntries(rows.map(r => [r.key.toLowerCase(), r]));
+  rows.push(...subRows);
 
   // Clock
   const timeEl = document.getElementById("time"), dateEl = document.getElementById("date");
@@ -303,6 +359,11 @@
     for (const r of rows) {
       r.el.classList.toggle("dim", !!v && !matches.includes(r));
       r.el.classList.toggle("match", matches[0] === r);
+    }
+    for (const r of subRows) {
+      const hit = matches.includes(r);
+      r.li.classList.toggle("open", hit);
+      if (hit) r.li.firstElementChild.classList.remove("dim");
     }
     if (!v) foot.innerHTML = defaultFoot;
     else if (matches.length) foot.innerHTML = `Enter opens <b>${matches[0].name}</b>.`;
